@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A negative answer to Burgess et al. on burning under doubling and tripling},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Steiner triple systems; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A negative answer to Burgess et al. on burning under doubling and tripling}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{29 November 2026\thanks{Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Using Jones's bounds and order-$13$ values (2023, Theorem~3.2.2 and Table~3.2), we answer the ordinary-burning question of Burgess, Danziger, Jones, Marbach and Pike (2026, Section~5, paragraph beginning ``Theorems~4.7 and~4.8''). A cyclic Steiner triple system on $13$ points is nondegenerate and neither projective nor affine. Its ordinary burning number is $5$. Every doubling and every tripling has ordinary burning number at least $6$, and explicit schedules attain $6$ for two doublings, its Bose tripling and its direct product with the three-point system. A cyclic system of order $25$ burns completely in five rounds.
+\end{abstract}
+
+\section{Burning and the constructions}
+
+Write $x*y$ for the third point of the block containing $x\ne y$ in a Steiner triple system (STS), and put $x*x=x$. For a set of burned points $S$, put
+\[
+ P(S)=\{x*y:x,y\in S,\ x\ne y\}.
+\]
+In ordinary burning, $S_0=\varnothing$ and round $r$ chooses $u_r\notin S_{r-1}$ and sets $S_r=S_{r-1}\cup P(S_{r-1})\cup\{u_r\}$. In particular, $u_r$ can also belong to $P(S_{r-1})$. The burning number $b$ is the least number of rounds needed to burn every point. In lazy burning, all seeds are chosen at the outset, and one iterates $S\mapsto S\cup P(S)$; the minimum size of a generating seed set is $b_L$. An STS is nondegenerate if every inclusion-maximal proper nonempty subsystem has lazy burning number exactly one less than the whole system \cite[Sections~2--3, especially Definition~3.6]{burning}.
+
+Section~5 of \cite{burning} cites Construction~2.17 of \cite{handbook} for tripling. We treat both the Bose and coordinatewise product rules. The Bose rule on $X\times\mathbb Z_3$ has the vertical blocks $\{(x,0),(x,1),(x,2)\}$ and, for each unordered pair $\{x,y\}$ with $x\ne y$, the blocks
+\[
+ \{(x,i),(y,i),(x*y,i+1)\}\qquad (i\in\mathbb Z_3).
+\]
+A pair with equal first coordinates has a unique vertical completion. A pair with different first coordinates at the same layer determines the two equal-layer entries; at different layers the earlier layer in the cyclic order determines the equal-layer entries (the later layer is exactly one step ahead). The base STS determines the missing first coordinate. Thus every pair is in exactly one Bose block.
+
+Section~5 also describes tripling as carrying $\mathrm{AG}(m,3)$ to $\mathrm{AG}(m+1,3)$. The coordinatewise product with $\mathbb Z_3$ has this property: its pair completion is $(x,i)*(y,j)=(x*y,-i-j)$, which on affine coordinates is $-a-b$. Its blocks are the vertical blocks and the nine triples $\{(x,i),(y,j),(z,-i-j)\}$ above each base block $\{x,y,z\}$.
+
+For a first doubling $D_1$, retain the base points and take disjoint new points $\{\bar x:x\in\mathbb Z_{13}\}\cup\{\infty\}$. Retain the base blocks and add, for each $k\in\mathbb Z_{13}$, the blocks
+\[
+ \{k,\infty,\bar k\},\qquad \{k,\overline{k-d},\overline{k+d}\}\quad(1\le d\le6).
+\]
+For fixed $k$, the new pairs in these blocks partition the new points. Each pair of finite new points occurs for the unique midpoint $k$ of its two residues, and each pair containing $\infty$ also occurs exactly once. This is the double-and-add-one construction \cite[Construction~2.15]{handbook} with the displayed matchings.
+
+For a second doubling $D_2$, use the same point set, retain the base blocks and add $\{x,\bar x,\infty\}$ for each base point $x$. For each base block $\{x,y,z\}$, add $\{x,\bar y,\bar z\}$, $\{\bar x,y,\bar z\}$ and $\{\bar x,\bar y,z\}$. For fixed $x$, each base block through $x$ pairs two barred points, and $\{\bar x,\infty\}$ completes the matching. Each pair of distinct barred points occurs for the unique third point of their base block. This is the rule in Burgess's 2023 slides \cite[p.~55]{slides}.
+
+\section{The five-round bound and equality at order 25}
+\begin{proposition}\label{prop:five}
+In any STS, $|S_4|\le 8$ and $|S_5|\le 25$ \cite[Theorem~3.2.2 and Table~3.1]{thesis}\cite[Lemma~2.2 and Table~2.1]{burning}. A cyclic STS of order $25$ attains equality and has ordinary burning number $5$.
+\end{proposition}
+\begin{proof}
+For the bounds, after three rounds the burned set consists of the block $B$ determined by the first two sources and at most one point outside $B$. If it is just $B$, then $|S_4|\le4$ and $|S_5|\le 4+\binom{4}{2}+1=11$. Otherwise let $x$ be the extra point. In round four, the three pairs joining $x$ to $B$ give three distinct completions outside $B\cup\{x\}$: the map $y\mapsto x*y$ is an involution, and no pair in $B$ completes outside $B$. There are now seven points before the fourth source is counted, so $|S_4|\le 8$. Four distinct blocks lie entirely in $S_4$: $B$ and the three blocks through $x$ and a point of $B$. Their twelve pairs are distinct and cannot propagate to a new point in round five. Thus $|S_5|\le 8+\binom{8}{2}-12+1=25$. A system that finishes earlier keeps its burned set thereafter. The order-$25$ schedule in Section~\ref{sec:certificates} attains equality; the bound at round four prevents it from finishing earlier.
+\end{proof}
+
+\section{The order-13 counterexample}
+
+\begin{theorem}\label{thm:counterexample}
+Let $H$ consist of the translates of $\{0,1,4\}$ and $\{0,2,7\}$ in $\mathbb Z_{13}$. Then $H$ is a nondegenerate STS, neither projective nor affine. Every doubling and every tripling of $H$ has ordinary burning number at least $6$, and the following values are attained:
+\[
+ b(H)=5,\qquad b(D_1)=b(D_2)=b(\operatorname{Bose}(H))=b(H\times\mathbb Z_3)=6.
+\]
+The lazy burning number is $3$ for $H$ and both triplings.
+\end{theorem}
+
+\begin{proof}
+The six unsigned differences modulo $13$ of the pairs in the two base triples are $1,3,4$ and $2,5,6$. Each occurs once, so after translation every pair of points lies in exactly one block.
+
+If $K$ is a proper subsystem of $H$ of order $k$ and $p\notin K$, the points $p*x$ for $x\in K$ are distinct and lie outside $K\cup\{p\}$: two points in $K$ complete inside $K$, and the map $x\mapsto p*x$ is an involution. Hence $13\ge 2k+1$ and $k\le6$. In an STS of order $k$, the number of blocks at a point is $(k-1)/2$ and the number of blocks is $k(k-1)/6$. The only positive $k\le6$ making both integers are $1$ and $3$. Every singleton lies in a block, so the maximal proper subsystems are precisely the blocks. A pair generates its block, while the nonblock triple $\{0,1,2\}$ cannot be contained in any proper subsystem and therefore generates $H$. This gives $b_L(H)=3$ and $b_L(K)=2$ for every maximal proper $K$. Also, $13$ is neither $2^{d+1}-1$ nor $3^e$, the orders of the binary projective and ternary affine systems, respectively.
+
+Jones's value $b(H)=5$ \cite[Table~3.2]{thesis} and the five-round counting bound \cite[Lemma~2.2]{burning} already force an increase for every doubling and tripling of $H$: their orders are $27$ and $39$, respectively, and both exceed $25$, so each has $b\ge6$, regardless of the construction. Proposition~\ref{prop:five} also gives the ordinary lower bound for $H$, since $13>8$.
+
+The ordinary schedules in Section~\ref{sec:certificates} attain $6$ for the two doublings and both triplings displayed above, and $5$ for $H$. The lazy schedules attain the stated lazy bounds. No two lazy seeds can generate more than their block. Jones \cite[Table~3.2]{thesis} obtained both base values by computation.
+\end{proof}
+
+\section{Finite certificates}\label{sec:certificates}
+
+For doubling, label $\bar x$ by $13+x$ and $\infty$ by $26$. For both triplings, label $(x,i)$ by $3x+i$. The base pair completion is $x+f(y-x)\pmod{13}$, where, in residue order $0,\ldots,12$, the two translated triples give
+\[
+ f=(0,4,7,12,1,11,8,2,6,10,9,5,3).
+\]
+In the Bose rule the completion layer is $-i-j$ if $x=y$, $i+1$ if $x\ne y$ and $i=j$, and otherwise the earlier of the two layers. These formulas with the recurrence for $S_r$ give the following finite certificates. In each row, the listed sources are outside the burned set at the start of their respective rounds.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+System & Sources $u_1,u_2,\ldots$ & Sizes $|S_1|,|S_2|,\ldots$\\
+\midrule
+$H$ & $0,1,2,3,6$ & $1,2,4,8,13$\\
+$D_1$ & $12,25,14,1,10,20$ & $1,2,4,7,15,27$\\
+$D_2$ & $3,20,25,22,7,11$ & $1,2,4,8,15,27$\\
+Bose & $0,1,3,6,4,7$ & $1,2,4,8,17,39$\\
+Product & $20,9,27,3,2,10$ & $1,2,4,8,23,39$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For equality in Proposition~\ref{prop:five}, use the translates of $\{0,2,24\}$, $\{0,7,21\}$, $\{0,5,17\}$ and $\{0,6,15\}$ in $\mathbb Z_{25}$. Their unsigned differences are respectively $\{1,2,3\}$, $\{4,7,11\}$, $\{5,8,12\}$ and $\{6,9,10\}$. These partition $\{1,\ldots,12\}$, so every pair is in exactly one block. The sources $0,24,20,5,19$ give cumulative sizes $1,2,4,8,25$.
+
+For the two lazy upper bounds at order $39$, start the pair-completion recurrence from $\{0,3,6\}$ in the Bose system and $\{0,3,7\}$ in the product. The respective sizes, including the seed set, are $3,6,11,23,39$ and $3,6,12,32,39$. The finite checks in \texttt{verify.py} give each newly burned set and check the schedules and lazy closures directly from the blocks.
+
+The Lean declaration \href{https://github.com/the-omega-institute/trureturing/blob/5a3f81367df03aef171543f19b8cf4d3fbbf9b0e/D5/S3/Combinatorics/Hypergraphs/BoseTriplingBurningRefutation.lean\#L578}{\texttt{BoseTriplingBurningRefutation.result}} proves the Bose refutation, including the base witness and both ordinary values. The other schedules and the order-$39$ lazy closures are finite certificates. The separate conjecture on lazy increases is not addressed.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{burning} A. C. Burgess, P. H. Danziger, C. W. Jones, T. G. Marbach, and D. A. Pike,
+\emph{Burning Steiner Triple Systems}, arXiv:2608.25627v1 (2026).
+\url{https://arxiv.org/html/2608.25627v1}.
+\bibitem{handbook} C. J. Colbourn and J. H. Dinitz (eds.),
+\emph{Handbook of Combinatorial Designs}, 2nd ed., Chapman \& Hall/CRC, 2007,
+Constructions~2.15 and 2.17 in ``Steiner Triple Systems.'' \url{https://doi.org/10.1201/9781420010541}.
+\bibitem{slides} A. C. Burgess, \emph{Burning Steiner Triple Systems}, Rijeka Conference on Combinatorial Objects and Their Applications, 2023, PDF pp.~48 and 55.
+\url{https://riccota2023.math.uniri.hr/wp-content/uploads/2023/07/Burgess.pdf}.
+\bibitem{thesis} C. Jones, \emph{Hypergraph Burning}, M.Sc. thesis, Memorial University of Newfoundland, 2023.
+\url{https://memorial.scholaris.ca/bitstreams/80689831-088a-42c1-bd6a-1a8efb01d27b/download}.
+\end{thebibliography}
+
+\end{document}

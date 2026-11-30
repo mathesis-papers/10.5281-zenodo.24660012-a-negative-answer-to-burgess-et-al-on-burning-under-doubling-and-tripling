@@ -1,0 +1,15 @@
+{
+  "id": "burgess-et-al-2026-bose-tripling-burning",
+  "revision": 3,
+  "problem_ids": ["burgess-et-al-2026-bose-tripling-burning"],
+  "topic": "Ordinary burning under doubling and tripling of nondegenerate Steiner triple systems",
+  "title": "A negative answer to Burgess et al. on burning under doubling and tripling",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "Using Jones’s bounds and order-13 values (2023, Theorem 3.2.2 and Table 3.2), we answer the ordinary-burning question of Burgess, Danziger, Jones, Marbach and Pike (2026, Section 5, paragraph beginning ‘Theorems 4.7 and 4.8’). A cyclic Steiner triple system on 13 points is nondegenerate and neither projective nor affine. Its ordinary burning number is 5. Every doubling and every tripling has ordinary burning number at least 6, and explicit schedules attain 6 for two doublings, its Bose tripling and its direct product with the three-point system. A cyclic system of order 25 burns completely in five rounds.",
+  "summary": "A counting proof gives lower bounds and nondegeneracy; finite certificates give the schedules and lazy closures. The pinned Lean declaration BoseTriplingBurningRefutation.result proves the refutation for Bose tripling.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/5a3f81367df03aef171543f19b8cf4d3fbbf9b0e/D5/S3/Combinatorics/Hypergraphs/BoseTriplingBurningRefutation.lean#L578"
+}

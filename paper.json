@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 69243,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "b5ea0e5dd246ecdb85fd8df101845c35f86ea7273b818e11f53dbe2309290137",
+      "sha256": "b5ea0e5dd246ecdb85fd8df101845c35f86ea7273b818e11f53dbe2309290137"
+    },
+    "source": {
+      "bytes": 8477,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "99be50890e8aeba2d7ae1255b995d1efc5a96898cd3352f91f1e37c474922375",
+      "sha256": "99be50890e8aeba2d7ae1255b995d1efc5a96898cd3352f91f1e37c474922375"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "Using Jones’s bounds and order-13 values (2023, Theorem 3.2.2 and Table 3.2), we answer the ordinary-burning question of Burgess, Danziger, Jones, Marbach and Pike (2026, Section 5, paragraph beginning ‘Theorems 4.7 and 4.8’). A cyclic Steiner triple system on 13 points is nondegenerate and neither projective nor affine. Its ordinary burning number is 5. Every doubling and every tripling has ordinary burning number at least 6, and explicit schedules attain 6 for two doublings, its Bose tripling and its direct product with the three-point system. A cyclic system of order 25 burns completely in five rounds.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "5a3f81367df03aef171543f19b8cf4d3fbbf9b0e",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/5a3f81367df03aef171543f19b8cf4d3fbbf9b0e/D5/S3/Combinatorics/Hypergraphs/BoseTriplingBurningRefutation.lean#L578"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 69243,
+      "sha256": "b5ea0e5dd246ecdb85fd8df101845c35f86ea7273b818e11f53dbe2309290137",
+      "url": "/api/v1/collected-papers/burgess-et-al-2026-bose-tripling-burning/files/pdf?version=3"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-30T02:38:23.892777173Z",
+    "record": "burgess-et-al-2026-bose-tripling-burning",
+    "repository_name": "burgess-et-al-2026-bose-tripling-burning",
+    "source": {
+      "bytes": 8477,
+      "sha256": "99be50890e8aeba2d7ae1255b995d1efc5a96898cd3352f91f1e37c474922375",
+      "url": "/api/v1/collected-papers/burgess-et-al-2026-bose-tripling-burning/files/source?version=3"
+    },
+    "title": "A negative answer to Burgess et al. on burning under doubling and tripling",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-11-30T02:38:23.892777173Z",
+        "revision": "3",
+        "version": 3,
+        "version_label": null
+      }
+    ],
+    "work": "burgess-et-al-2026-bose-tripling-burning"
+  }
+}
